@@ -1,0 +1,226 @@
+
+/* 기본 설정 */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: #111111;
+  color: #FFFFFF;
+  font-family: Arial, sans-serif;
+}
+
+/* 전체 화면 포스터 */
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+
+  padding: clamp(20px, 3vw, 56px);
+  background: #111111;
+}
+
+/* 상단 제목 영역 */
+.poster-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.heading h1 {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.heading h2 {
+  margin: 12px 0 0;
+  font-size: clamp(13px, 1.2vw, 20px);
+  font-weight: 400;
+}
+
+.additional {
+  margin: 8px 0 0;
+  font-size: clamp(10px, 0.9vw, 14px);
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+/* 중앙 애니메이션 영역 */
+.motion-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 마우스 X좌표에 반응하는 요소 */
+.wolf-interaction {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+
+  /* 원의 시작 기준점을 왼쪽으로 150px 이동 */
+  margin-left: -300px;
+
+  transform: translateX(0px);
+  transition: transform 0.3s ease-out;
+}
+
+/* 기본 애니메이션을 실행하는 원 */
+.wolf-motion {
+  width: 150px;
+  height: 150px;
+
+  background: #FFFFFF;
+  border-radius: 50%;
+
+  animation: wolfHunt 4s ease-in-out infinite;
+}
+
+/* 늑대의 사냥 움직임 */
+
+@keyframes wolfHunt {
+
+  /* 시작 위치 */
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+    animation-timing-function: linear;
+  }
+
+  /* Stalk: 더 긴 거리로 천천히 접근 */
+  40% {
+    transform: translate(140px, 0) scale(1, 1);
+    animation-timing-function: ease-in-out;
+  }
+
+  /* Compress: 이동 후 몸을 낮추며 힘 응축 */
+  60% {
+    transform: translate(160px, 35px) scale(1.45, 0.55);
+    animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
+  }
+
+  /* Pounce: 더 멀리, 더 높게 도약 */
+  80% {
+    transform: translate(520px, -200px) scale(1, 1);
+    animation-timing-function: ease-in-out;
+  }
+
+  /* Return: 시작 위치로 복귀 */
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+
+/* 하단 정보 영역 */
+.poster-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  flex-shrink: 0;
+}
+
+.description {
+  max-width: 450px;
+}
+
+.description p {
+  margin: 0;
+  font-size: clamp(12px, 1.1vw, 17px);
+  line-height: 1.6;
+}
+
+.event-info {
+  text-align: right;
+}
+
+.event-info p {
+  margin: 5px 0;
+  font-size: clamp(10px, 0.9vw, 14px);
+  letter-spacing: 0.04em;
+}
+
+/* 화면이 좁아졌을 때 */
+@media (max-width: 700px) {
+  .poster-header,
+  .poster-footer {
+    gap: 14px;
+  }
+
+  .poster-header {
+    flex-direction: column;
+  }
+
+  .additional {
+    text-align: left;
+  }
+
+  .poster-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .event-info {
+    text-align: left;
+  }
+
+  .wolf-interaction {
+    scale: 0.65;
+  }
+}
+
+/* 화면 높이가 낮을 때 */
+@media (max-height: 600px) {
+  .poster {
+    padding: 16px 24px;
+  }
+
+  .heading h2 {
+    margin-top: 4px;
+  }
+
+  .wolf-interaction {
+    scale: 0.6;
+  }
+
+  .description p {
+    line-height: 1.3;
+  }
+
+  .event-info p {
+    margin: 2px 0;
+  }
+}
+
+/* 움직임 감소 접근성 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .wolf-motion {
+    animation: none;
+  }
+
+  .wolf-interaction {
+    transition: none;
+  }
+}
