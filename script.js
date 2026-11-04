@@ -1,51 +1,113 @@
 
-// 포스터와 마우스 반응 요소 선택
+// 요소 선택
 const poster = document.querySelector(".poster");
-const wolfInteraction = document.querySelector(".wolf-interaction");
+const wolf = document.querySelector(".wolf-motion");
+const interaction = document.querySelector(".wolf-interaction");
 
-// 마우스로 이동할 수 있는 최대 거리
-const maxMove = 100;
-
-// 사용자의 움직임 감소 설정 확인
+// 움직임 감소 설정
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
-// 마우스 이동 이벤트
+// 기본 도약 목표
+let mouseX = 300;
+let mouseY = -150;
+
+// 마우스가 포스터 안에 있는지 확인
+let mouseInside = false;
+
+// 도약 목표가 고정되었는지 확인
+let targetLocked = false;
+
+// 마우스 좌표 저장
 poster.addEventListener("mousemove", function(event) {
 
-  // 움직임 감소 설정 시 인터랙션 중지
   if (reduceMotion.matches) return;
 
-  // 포스터의 위치와 너비 가져오기
-  const rect = poster.getBoundingClientRect();
+  mouseInside = true;
 
-  // 포스터 내부의 마우스 X좌표
-  const mouseX = event.clientX - rect.left;
+  // 원의 기준 위치 계산
+  const rect = interaction.getBoundingClientRect();
 
-  // X좌표를 -100 ~ +100 범위로 변환
-  let moveX = (mouseX / rect.width) * 200 - 100;
+  const wolfX = rect.left + rect.width / 2;
+  const wolfY = rect.top + rect.height / 2;
 
-  // 최대 이동 범위 제한
-  moveX = Math.max(-maxMove, Math.min(maxMove, moveX));
+  // 마우스까지의 실제 거리
+  mouseX = event.clientX - wolfX;
+  mouseY = event.clientY - wolfY;
 
-  // 마우스 반응 요소만 이동
-  wolfInteraction.style.transform =
-    `translateX(${moveX}px)`;
+  // 도약 중이 아니라면 목표 갱신
+  if (!targetLocked) {
+    updateTarget();
+  }
 });
 
-// 마우스가 포스터를 벗어나면 초기화
+// CSS 변수 갱신
+function updateTarget() {
+  wolf.style.setProperty("--target-x", mouseX + "px");
+  wolf.style.setProperty("--target-y", mouseY + "px");
+}
+
+// 애니메이션 진행 상태 확인
+function checkAnimation() {
+
+  if (reduceMotion.matches) return;
+
+  const animation = wolf.getAnimations()[0];
+
+  if (!animation) return;
+
+  const currentTime = animation.currentTime;
+
+  if (currentTime === null) return;
+
+  // 4초 애니메이션의 현재 진행률
+  const progress = (currentTime % 4000) / 4000;
+
+  // 60% 이후 목표 고정
+  if (progress >= 0.6 && !targetLocked) {
+    targetLocked = true;
+    updateTarget();
+  }
+
+  // 새로운 반복이 시작되면 잠금 해제
+  if (progress < 0.1 && targetLocked) {
+    targetLocked = false;
+    updateTarget();
+  }
+
+  requestAnimationFrame(checkAnimation);
+}
+
+// 마우스가 벗어나면 기본 목표 설정
 poster.addEventListener("mouseleave", function() {
 
-  wolfInteraction.style.transform = "translateX(0px)";
+  mouseInside = false;
+  mouseX = 300;
+  mouseY = -150;
 
+  if (!targetLocked) {
+    updateTarget();
+  }
 });
 
-// 움직임 감소 설정이 변경되면 위치 초기화
+// 움직임 감소 설정 변경
 reduceMotion.addEventListener("change", function(event) {
 
   if (event.matches) {
-    wolfInteraction.style.transform = "translateX(0px)";
+    wolf.style.setProperty("--target-x", "0px");
+    wolf.style.setProperty("--target-y", "0px");
+  } else {
+    updateTarget();
+    requestAnimationFrame(checkAnimation);
   }
-
 });
+
+// 초기 목표 설정
+updateTarget();
+
+// 애니메이션 확인 시작
+if (!reduceMotion.matches) {
+  requestAnimationFrame(checkAnimation);
+}
+

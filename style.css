@@ -34,33 +34,190 @@ body {
 }
 
 /* 상단 제목 영역 */
+
+/* 산봉우리 형태의 상단 영역 */
+
+/* 왼쪽 상단 제목 영역 */
 .poster-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
+  position: relative;
+  width: 100%;
+  height: 300px;
   flex-shrink: 0;
 }
 
-.heading h1 {
-  margin: 0;
-  font-size: clamp(24px, 3.2vw, 56px);
+/* 글씨로 만드는 달 */
+.text-moon {
+  position: absolute;
+  top: 5px;
+  left: 15px;
+
+  width: 280px;
+  height: 280px;
+}
+
+/* 원형 제목의 기준점 */
+.moon-title {
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  color: #E5E9EC;
 }
 
-.heading h2 {
-  margin: 12px 0 0;
-  font-size: clamp(13px, 1.2vw, 20px);
+/* 제목의 각 글자 */
+
+/* 위쪽 원형 제목 */
+.moon-title span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 20px;
+  height: 140px;
+
+  margin-left: -10px;
+  margin-top: -140px;
+
+  text-align: center;
+  transform-origin: center bottom;
+}
+
+/* 기존보다 촘촘하게 배치 */
+.moon-title span:nth-child(1)  { transform: rotate(-88deg); }
+.moon-title span:nth-child(2)  { transform: rotate(-77deg); }
+.moon-title span:nth-child(3)  { transform: rotate(-66deg); }
+.moon-title span:nth-child(4)  { transform: rotate(-55deg); }
+.moon-title span:nth-child(5)  { transform: rotate(-44deg); }
+.moon-title span:nth-child(6)  { transform: rotate(-33deg); }
+.moon-title span:nth-child(7)  { transform: rotate(-22deg); }
+.moon-title span:nth-child(8)  { transform: rotate(-11deg); }
+.moon-title span:nth-child(9)  { transform: rotate(0deg); }
+.moon-title span:nth-child(10) { transform: rotate(11deg); }
+.moon-title span:nth-child(11) { transform: rotate(22deg); }
+.moon-title span:nth-child(12) { transform: rotate(33deg); }
+.moon-title span:nth-child(13) { transform: rotate(44deg); }
+.moon-title span:nth-child(14) { transform: rotate(55deg); }
+.moon-title span:nth-child(15) { transform: rotate(66deg); }
+.moon-title span:nth-child(16) { transform: rotate(77deg); }
+.moon-title span:nth-child(17) { transform: rotate(88deg); }
+
+
+/* 달의 중앙 부제 */
+.moon-subtitle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 200px;
+  margin: 0;
+
+  transform: translate(-50%, -50%);
+
+  text-align: center;
+  font-size: 17px;
   font-weight: 400;
+  line-height: 1.5;
+  color: #E5E9EC;
 }
 
-.additional {
-  margin: 8px 0 0;
-  font-size: clamp(10px, 0.9vw, 14px);
-  letter-spacing: 0.08em;
-  text-align: right;
+/* 달 아래쪽 문구 */
+
+/* 달 아래쪽 원형 텍스트 */
+
+/* 아래쪽 원형 문구 */
+.moon-bottom {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 280px;
+  height: 280px;
+  margin: 0;
+
+  font-size: 10px;
+  font-weight: 400;
+  color: #AAB9C6;
+
+    /* 하단 문장 전체를 시계 방향으로 이동 */
+  transform: rotate(-4.5deg);
+  transform-origin: center center;
 }
+
+/* 글자 배치 */
+.moon-bottom span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 12px;
+  height: 140px;
+
+  margin-left: -6px;
+  margin-top: -140px;
+
+  text-align: center;
+  transform-origin: center bottom;
+}
+
+/* 하단 반원에 균일하게 배치 */
+.moon-bottom span:nth-child(1)  { transform: rotate(100deg); }
+.moon-bottom span:nth-child(2)  { transform: rotate(106deg); }
+.moon-bottom span:nth-child(3)  { transform: rotate(112deg); }
+.moon-bottom span:nth-child(4)  { transform: rotate(118deg); }
+.moon-bottom span:nth-child(5)  { transform: rotate(124deg); }
+.moon-bottom span:nth-child(6)  { transform: rotate(130deg); }
+.moon-bottom span:nth-child(7)  { transform: rotate(136deg); }
+.moon-bottom span:nth-child(8)  { transform: rotate(142deg); }
+.moon-bottom span:nth-child(9)  { transform: rotate(148deg); }
+.moon-bottom span:nth-child(10) { transform: rotate(154deg); }
+.moon-bottom span:nth-child(11) { transform: rotate(160deg); }
+.moon-bottom span:nth-child(12) { transform: rotate(166deg); }
+.moon-bottom span:nth-child(13) { transform: rotate(172deg); }
+.moon-bottom span:nth-child(14) { transform: rotate(178deg); }
+.moon-bottom span:nth-child(15) { transform: rotate(184deg); }
+.moon-bottom span:nth-child(16) { transform: rotate(190deg); }
+.moon-bottom span:nth-child(17) { transform: rotate(196deg); }
+.moon-bottom span:nth-child(18) { transform: rotate(202deg); }
+.moon-bottom span:nth-child(19) { transform: rotate(208deg); }
+.moon-bottom span:nth-child(20) { transform: rotate(214deg); }
+.moon-bottom span:nth-child(21) { transform: rotate(220deg); }
+.moon-bottom span:nth-child(22) { transform: rotate(226deg); }
+.moon-bottom span:nth-child(23) { transform: rotate(232deg); }
+.moon-bottom span:nth-child(24) { transform: rotate(238deg); }
+.moon-bottom span:nth-child(25) { transform: rotate(244deg); }
+.moon-bottom span:nth-child(26) { transform: rotate(250deg); }
+.moon-bottom span:nth-child(27) { transform: rotate(256deg); }
+.moon-bottom span:nth-child(28) { transform: rotate(262deg); }
+.moon-bottom span:nth-child(29) { transform: rotate(268deg); }
+
+
+
+/* 작은 화면에서 달 크기 축소 */
+@media (max-width: 700px) {
+  .poster-header {
+    height: 210px;
+  }
+
+  .text-moon {
+    top: 0;
+    left: 0;
+
+    transform: scale(0.7);
+    transform-origin: top left;
+  }
+}
+
+/* 높이가 낮은 화면에서 달 축소 */
+@media (max-height: 600px) {
+  .poster-header {
+    height: 170px;
+  }
+
+  .text-moon {
+    transform: scale(0.55);
+    transform-origin: top left;
+  }
+}
+
+
 
 /* 중앙 애니메이션 영역 */
 .motion-area {
@@ -75,62 +232,101 @@ body {
 }
 
 /* 마우스 X좌표에 반응하는 요소 */
+
+/* 마우스 방향으로 움직이는 부모 요소 */
+
+/* 마우스 인터랙션 영역 */
 .wolf-interaction {
-  width: 150px;
-  height: 150px;
+  width: 200px;
+  height: 200px;
   flex-shrink: 0;
 
-  /* 원의 시작 기준점을 왼쪽으로 150px 이동 */
+  /* 왼쪽 시작 위치 유지 */
   margin-left: -300px;
 
-  transform: translateX(0px);
+  transform: translate(0px, 0px);
   transition: transform 0.3s ease-out;
 }
 
-/* 기본 애니메이션을 실행하는 원 */
+/* 움직이는 마름모 */
 .wolf-motion {
-  width: 150px;
-  height: 150px;
+  width: 200px;
+  height: 200px;
 
-  background: #FFFFFF;
-  border-radius: 50%;
+  background: #D5DCE0;
+
+  /* 마름모 형태 */
+  clip-path: polygon(
+    50% 0%,
+    100% 50%,
+    50% 100%,
+    0% 50%
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
   animation: wolfHunt 4s ease-in-out infinite;
 }
 
-/* 늑대의 사냥 움직임 */
+
+
+
+/* 사냥 애니메이션 */
 
 @keyframes wolfHunt {
 
-  /* 시작 위치 */
+  /* 시작 */
   0% {
-    transform: translate(0, 0) scale(1, 1);
+    transform: translate(0, 0) scale(1);
     animation-timing-function: linear;
   }
 
-  /* Stalk: 더 긴 거리로 천천히 접근 */
+  /* Stalk: 목표까지 거리의 40% 접근 */
   40% {
-    transform: translate(140px, 0) scale(1, 1);
+    transform:
+      translate(
+        calc(var(--target-x, 300px) * 0.4),
+        calc(var(--target-y, -150px) * 0.15)
+      )
+      scale(1);
+
     animation-timing-function: ease-in-out;
   }
 
-  /* Compress: 이동 후 몸을 낮추며 힘 응축 */
+  /* Compress: 힘을 응축 */
   60% {
-    transform: translate(160px, 35px) scale(1.45, 0.55);
-    animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
+    transform:
+      translate(
+        calc(var(--target-x, 300px) * 0.5),
+        calc(var(--target-y, -150px) * 0.2 + 30px)
+      )
+      scale(1.45, 0.55);
+
+    animation-timing-function:
+      cubic-bezier(0.15, 0.85, 0.25, 1);
   }
 
-  /* Pounce: 더 멀리, 더 높게 도약 */
+  /* Pounce: 마우스 위치까지 도약 */
   80% {
-    transform: translate(520px, -200px) scale(1, 1);
+    transform:
+      translate(
+        var(--target-x, 300px),
+        var(--target-y, -150px)
+      )
+      scale(1);
+
     animation-timing-function: ease-in-out;
   }
 
-  /* Return: 시작 위치로 복귀 */
+  /* Return: 원래 위치로 복귀 */
   100% {
-    transform: translate(0, 0) scale(1, 1);
+    transform: translate(0, 0) scale(1);
   }
 }
+
+
 
 
 /* 하단 정보 영역 */
