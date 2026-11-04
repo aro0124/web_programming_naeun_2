@@ -224,3 +224,16 @@ body {
     transition: none;
   }
 }
+
+body {
+  background: #19232D;
+  color: #E5E9EC;
+}
+
+.poster {
+  background: #19232D;
+}
+
+.wolf-motion {
+  background: #D5DCE0;
+}
