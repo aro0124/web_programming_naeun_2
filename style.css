@@ -706,3 +706,9 @@ body {
     pointer-events: none;
 
 }
+
+/* 조사 안내 문구 및 진행도 숨기기 */
+
+#title-area {
+    display: none;
+}
