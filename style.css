@@ -8,6 +8,7 @@
 }
 
 html, body {
+
     margin: 0;
     padding: 0;
 
@@ -17,21 +18,37 @@ html, body {
     overflow: hidden;
 
     font-family: 'Malgun Gothic', sans-serif;
+
 }
 
 body {
+
     background-color: #151918;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
 }
 
 #room {
+
     position: relative;
 
-    width: 100vw;
-    height: 100vh;
+    /* 배경 이미지 원본 비율 유지 */
+
+    width: min(100vw, calc(100vh * 1920 / 1072));
+
+    height: auto;
+
+    aspect-ratio: 1920 / 1072;
 
     overflow: hidden;
 
     isolation: isolate;
+
 }
 
 
