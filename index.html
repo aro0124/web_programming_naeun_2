@@ -1,138 +1,191 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>ANIMAL MOTION STUDY — WOLF</title>
+    <meta charset="UTF-8">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>가리사니 흥신소</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 </head>
+
 <body>
-  <main class="poster">
 
-    <!-- 상단 제목 영역 -->
-    
-<!-- 산봉우리 형태의 제목 영역 -->
+    <main id="room">
 
-<!-- 왼쪽 상단의 달 모양 텍스트 -->
-<header class="poster-header">
+        <!-- =========================
+             사무실 배경
+        ========================== -->
 
-  <div class="text-moon">
-
-    <!-- 원형으로 배치되는 제목 -->
-    <h1 class="moon-title" aria-label="ANIMAL MOTION STUDY">
-      <span aria-hidden="true">A</span>
-      <span aria-hidden="true">N</span>
-      <span aria-hidden="true">I</span>
-      <span aria-hidden="true">M</span>
-      <span aria-hidden="true">A</span>
-      <span aria-hidden="true">L</span>
-      <span aria-hidden="true">M</span>
-      <span aria-hidden="true">O</span>
-      <span aria-hidden="true">T</span>
-      <span aria-hidden="true">I</span>
-      <span aria-hidden="true">O</span>
-      <span aria-hidden="true">N</span>
-      <span aria-hidden="true">S</span>
-      <span aria-hidden="true">T</span>
-      <span aria-hidden="true">U</span>
-      <span aria-hidden="true">D</span>
-      <span aria-hidden="true">Y</span>
-    </h1>
-
-    <!-- 달 안쪽에 들어가는 부제 -->
-    <h2 class="moon-subtitle">
-      An Exploration<br>
-      of Movement
-    </h2>
-
-    <!-- 달의 아래쪽 곡선을 이루는 문구 -->
-    
-<!-- 달의 아래쪽 곡선을 이루는 문구 -->
-<p class="moon-bottom"
-   aria-label="INTERACTIVE WEB EXPERIMENT / 2026">
-
-  <span aria-hidden="true">I</span>
-  <span aria-hidden="true">N</span>
-  <span aria-hidden="true">T</span>
-  <span aria-hidden="true">E</span>
-  <span aria-hidden="true">R</span>
-  <span aria-hidden="true">A</span>
-  <span aria-hidden="true">C</span>
-  <span aria-hidden="true">T</span>
-  <span aria-hidden="true">I</span>
-  <span aria-hidden="true">V</span>
-  <span aria-hidden="true">E</span>
-
-  <span aria-hidden="true">W</span>
-  <span aria-hidden="true">E</span>
-  <span aria-hidden="true">B</span>
-
-  <span aria-hidden="true">E</span>
-  <span aria-hidden="true">X</span>
-  <span aria-hidden="true">P</span>
-  <span aria-hidden="true">E</span>
-  <span aria-hidden="true">R</span>
-  <span aria-hidden="true">I</span>
-  <span aria-hidden="true">M</span>
-  <span aria-hidden="true">E</span>
-  <span aria-hidden="true">N</span>
-  <span aria-hidden="true">T</span>
-
-  <span aria-hidden="true">/</span>
-
-  <span aria-hidden="true">2</span>
-  <span aria-hidden="true">0</span>
-  <span aria-hidden="true">2</span>
-  <span aria-hidden="true">6</span>
-
-</p>
+        <img src="img/background.webp"
+             class="background">
 
 
-  </div>
+        <!-- =========================
+             고정 가구
+        ========================== -->
 
-</header>
+        <img src="img/bookshelf.webp"
+             class="prop"
+             id="bookshelf">
 
-
-
-    <!-- 중앙 원형 그래픽 영역 -->
-    <section class="motion-area"
-             aria-label="Abstract wolf hunting motion">
-
-      <!-- 마우스 움직임을 담당하는 요소 -->
-      <div class="wolf-interaction">
-
-        <!-- 4초 애니메이션을 담당하는 원 -->
-        
-<!-- 움직이는 원 -->
-<div class="wolf-motion"></div>
+        <img src="img/desk.webp"
+             class="prop"
+             id="desk">
 
 
-      </div>
-    </section>
+        <!-- =========================
+             캐릭터 증명사진
+        ========================== -->
 
-    <!-- 하단 설명 및 행사 정보 -->
-    <footer class="poster-footer">
+        <img src="img/brother.webp"
+             class="prop"
+             id="brother">
 
-      <div class="description">
-        <p>
-          Exploring the rhythm, direction, and behavior
-          of natural movement through geometric forms.
-        </p>
-      </div>
+        <img src="img/sister_black.webp"
+             class="prop"
+             id="sister">
 
-      <div class="event-info">
-        <p>DEC 10, 2026</p>
-        <p>10:00 AM – 06:00 PM</p>
-        <p>DIGITAL ART EXHIBITION</p>
-        <p>MYONGJI UNIVERSITY</p>
-      </div>
 
-    </footer>
+        <!-- =========================
+             문틀 및 문 뒤 유령
+        ========================== -->
 
-  </main>
+        <img src="img/Outsidedoor.webp"
+             class="prop"
+             id="outside">
+
+
+        <!-- =========================
+             태영 인터랙션
+        ========================== -->
+
+        <img src="img/paper.webp"
+             class="prop item human"
+             id="paper">
+
+        <img src="img/award.webp"
+             class="prop item human"
+             id="award">
+
+        <img src="img/phone.webp"
+             class="prop item human"
+             id="phone">
+
+
+        <!-- =========================
+             태희 인터랙션
+        ========================== -->
+
+        <img src="img/Radio.webp"
+             class="prop item ghost"
+             id="radio">
+
+        <img src="img/drawer.webp"
+             class="prop item ghost"
+             id="drawer">
+
+        <img src="img/door.webp"
+             class="prop item ghost"
+             id="door">
+
+
+        <!-- 벽면 게임 정보 이미지 -->
+
+<img src="img/title.png"
+     class="poster-text"
+     id="text-title"
+     alt="가리사니 흥신소">
+
+<img src="img/genre.png"
+     class="poster-text"
+     id="text-genre"
+     alt="2인 협동 추리 게임">
+
+<img src="img/description.png"
+     class="poster-text"
+     id="text-description"
+     alt="남들이 보지 못하는 진실을 찾습니다">
+
+
+<!-- 바닥 전시 정보 이미지 -->
+
+<img src="img/exhibition_eng.png"
+     class="poster-text"
+     id="text-exhibition-eng"
+     alt="Graduation Exhibition">
+
+<img src="img/exhibition_korea.png"
+     class="poster-text"
+     id="text-exhibition-korea"
+     alt="명지대학교 졸업전시">
+
+<img src="img/place&date.png"
+     class="poster-text"
+     id="text-place-date"
+     alt="전시 장소 및 일정">
+
+
+<!-- Steam 이동 버튼 -->
+
+<a href="https://store.steampowered.com/app/4481850/가리사니_흥신소/"
+   target="_blank"
+   rel="noopener noreferrer"
+   id="steam-link"
+   tabindex="-1"
+   aria-hidden="true">
+
+    <img src="img/steam_button.png"
+         alt="Steam 이동">
+
+</a>
+
+
+        <!-- =========================
+             조사 안내
+        ========================== -->
+
+        <section id="title-area">
+
+            <p id="guide">
+                초록빛이 나는 물건을 조사해 주세요.
+            </p>
+
+            <p id="progress">
+                조사 0 / 6
+            </p>
+
+        </section>
+
+
+        <!-- 조사 기록 팝업 -->
+
+<div id="popup">
+
+    <div class="popup-content">
+
+        <img id="popup-image" src="" alt="조사 기록">
+
+    </div>
+
+    <p id="popup-guide">
+        화면 아무 곳이나 클릭하여 닫기
+    </p>
+
+</div>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>

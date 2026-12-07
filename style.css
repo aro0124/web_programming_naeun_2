@@ -1,435 +1,708 @@
 
-/* 기본 설정 */
+/* ==================================
+   01. 기본 화면 설정
+================================== */
+
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
-html,
+html, body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    font-family: 'Malgun Gothic', sans-serif;
+}
+
 body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
+    background-color: #151918;
 }
 
-body {
-  background: #111111;
-  color: #FFFFFF;
-  font-family: Arial, sans-serif;
+#room {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    isolation: isolate;
 }
 
-/* 전체 화면 포스터 */
-.poster {
-  position: relative;
-  display: flex;
-  flex-direction: column;
 
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
+/* ==================================
+   02. 배경 이미지
+================================== */
 
-  padding: clamp(20px, 3vw, 56px);
-  background: #111111;
-}
+.background {
+    position: absolute;
 
-/* 상단 제목 영역 */
-
-/* 산봉우리 형태의 상단 영역 */
-
-/* 왼쪽 상단 제목 영역 */
-.poster-header {
-  position: relative;
-  width: 100%;
-  height: 300px;
-  flex-shrink: 0;
-}
-
-/* 글씨로 만드는 달 */
-.text-moon {
-  position: absolute;
-  top: 5px;
-  left: 15px;
-
-  width: 280px;
-  height: 280px;
-}
-
-/* 원형 제목의 기준점 */
-.moon-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #E5E9EC;
-}
-
-/* 제목의 각 글자 */
-
-/* 위쪽 원형 제목 */
-.moon-title span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  width: 20px;
-  height: 140px;
-
-  margin-left: -10px;
-  margin-top: -140px;
-
-  text-align: center;
-  transform-origin: center bottom;
-}
-
-/* 기존보다 촘촘하게 배치 */
-.moon-title span:nth-child(1)  { transform: rotate(-88deg); }
-.moon-title span:nth-child(2)  { transform: rotate(-77deg); }
-.moon-title span:nth-child(3)  { transform: rotate(-66deg); }
-.moon-title span:nth-child(4)  { transform: rotate(-55deg); }
-.moon-title span:nth-child(5)  { transform: rotate(-44deg); }
-.moon-title span:nth-child(6)  { transform: rotate(-33deg); }
-.moon-title span:nth-child(7)  { transform: rotate(-22deg); }
-.moon-title span:nth-child(8)  { transform: rotate(-11deg); }
-.moon-title span:nth-child(9)  { transform: rotate(0deg); }
-.moon-title span:nth-child(10) { transform: rotate(11deg); }
-.moon-title span:nth-child(11) { transform: rotate(22deg); }
-.moon-title span:nth-child(12) { transform: rotate(33deg); }
-.moon-title span:nth-child(13) { transform: rotate(44deg); }
-.moon-title span:nth-child(14) { transform: rotate(55deg); }
-.moon-title span:nth-child(15) { transform: rotate(66deg); }
-.moon-title span:nth-child(16) { transform: rotate(77deg); }
-.moon-title span:nth-child(17) { transform: rotate(88deg); }
-
-
-/* 달의 중앙 부제 */
-.moon-subtitle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  width: 200px;
-  margin: 0;
-
-  transform: translate(-50%, -50%);
-
-  text-align: center;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #E5E9EC;
-}
-
-/* 달 아래쪽 문구 */
-
-/* 달 아래쪽 원형 텍스트 */
-
-/* 아래쪽 원형 문구 */
-.moon-bottom {
-  position: absolute;
-  top: 0;
-  left: 0;
-
-  width: 280px;
-  height: 280px;
-  margin: 0;
-
-  font-size: 10px;
-  font-weight: 400;
-  color: #AAB9C6;
-
-    /* 하단 문장 전체를 시계 방향으로 이동 */
-  transform: rotate(-4.5deg);
-  transform-origin: center center;
-}
-
-/* 글자 배치 */
-.moon-bottom span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  width: 12px;
-  height: 140px;
-
-  margin-left: -6px;
-  margin-top: -140px;
-
-  text-align: center;
-  transform-origin: center bottom;
-}
-
-/* 하단 반원에 균일하게 배치 */
-.moon-bottom span:nth-child(1)  { transform: rotate(100deg); }
-.moon-bottom span:nth-child(2)  { transform: rotate(106deg); }
-.moon-bottom span:nth-child(3)  { transform: rotate(112deg); }
-.moon-bottom span:nth-child(4)  { transform: rotate(118deg); }
-.moon-bottom span:nth-child(5)  { transform: rotate(124deg); }
-.moon-bottom span:nth-child(6)  { transform: rotate(130deg); }
-.moon-bottom span:nth-child(7)  { transform: rotate(136deg); }
-.moon-bottom span:nth-child(8)  { transform: rotate(142deg); }
-.moon-bottom span:nth-child(9)  { transform: rotate(148deg); }
-.moon-bottom span:nth-child(10) { transform: rotate(154deg); }
-.moon-bottom span:nth-child(11) { transform: rotate(160deg); }
-.moon-bottom span:nth-child(12) { transform: rotate(166deg); }
-.moon-bottom span:nth-child(13) { transform: rotate(172deg); }
-.moon-bottom span:nth-child(14) { transform: rotate(178deg); }
-.moon-bottom span:nth-child(15) { transform: rotate(184deg); }
-.moon-bottom span:nth-child(16) { transform: rotate(190deg); }
-.moon-bottom span:nth-child(17) { transform: rotate(196deg); }
-.moon-bottom span:nth-child(18) { transform: rotate(202deg); }
-.moon-bottom span:nth-child(19) { transform: rotate(208deg); }
-.moon-bottom span:nth-child(20) { transform: rotate(214deg); }
-.moon-bottom span:nth-child(21) { transform: rotate(220deg); }
-.moon-bottom span:nth-child(22) { transform: rotate(226deg); }
-.moon-bottom span:nth-child(23) { transform: rotate(232deg); }
-.moon-bottom span:nth-child(24) { transform: rotate(238deg); }
-.moon-bottom span:nth-child(25) { transform: rotate(244deg); }
-.moon-bottom span:nth-child(26) { transform: rotate(250deg); }
-.moon-bottom span:nth-child(27) { transform: rotate(256deg); }
-.moon-bottom span:nth-child(28) { transform: rotate(262deg); }
-.moon-bottom span:nth-child(29) { transform: rotate(268deg); }
-
-
-
-/* 작은 화면에서 달 크기 축소 */
-@media (max-width: 700px) {
-  .poster-header {
-    height: 210px;
-  }
-
-  .text-moon {
     top: 0;
     left: 0;
 
-    transform: scale(0.7);
-    transform-origin: top left;
-  }
-}
+    width: 100%;
+    height: 100%;
 
-/* 높이가 낮은 화면에서 달 축소 */
-@media (max-height: 600px) {
-  .poster-header {
-    height: 170px;
-  }
+    object-fit: fill;
 
-  .text-moon {
-    transform: scale(0.55);
-    transform-origin: top left;
-  }
+    z-index: 0;
+
+    pointer-events: none;
 }
 
 
+/* ==================================
+   03. 가구 및 소품 공통 설정
+================================== */
 
-/* 중앙 애니메이션 영역 */
-.motion-area {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
+.prop {
+    position: absolute;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    display: block;
 
-/* 마우스 X좌표에 반응하는 요소 */
+    height: auto;
 
-/* 마우스 방향으로 움직이는 부모 요소 */
+    margin: 0;
+    padding: 0;
 
-/* 마우스 인터랙션 영역 */
-.wolf-interaction {
-  width: 200px;
-  height: 200px;
-  flex-shrink: 0;
+    user-select: none;
 
-  /* 왼쪽 시작 위치 유지 */
-  margin-left: -300px;
+    -webkit-user-drag: none;
 
-  transform: translate(0px, 0px);
-  transition: transform 0.3s ease-out;
-}
-
-/* 움직이는 마름모 */
-.wolf-motion {
-  width: 200px;
-  height: 200px;
-
-  background: #D5DCE0;
-
-  /* 마름모 형태 */
-  clip-path: polygon(
-    50% 0%,
-    100% 50%,
-    50% 100%,
-    0% 50%
-  );
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  animation: wolfHunt 4s ease-in-out infinite;
+    pointer-events: none;
 }
 
 
+/* ==================================
+   04. 고정 가구 배치
+================================== */
 
+/* 책장 */
 
-/* 사냥 애니메이션 */
+#bookshelf {
+    left: 51%;
+    top: 21%;
+    width: 20.5%;
 
-@keyframes wolfHunt {
-
-  /* 시작 */
-  0% {
-    transform: translate(0, 0) scale(1);
-    animation-timing-function: linear;
-  }
-
-  /* Stalk: 목표까지 거리의 40% 접근 */
-  40% {
-    transform:
-      translate(
-        calc(var(--target-x, 300px) * 0.4),
-        calc(var(--target-y, -150px) * 0.15)
-      )
-      scale(1);
-
-    animation-timing-function: ease-in-out;
-  }
-
-  /* Compress: 힘을 응축 */
-  60% {
-    transform:
-      translate(
-        calc(var(--target-x, 300px) * 0.5),
-        calc(var(--target-y, -150px) * 0.2 + 30px)
-      )
-      scale(1.45, 0.55);
-
-    animation-timing-function:
-      cubic-bezier(0.15, 0.85, 0.25, 1);
-  }
-
-  /* Pounce: 마우스 위치까지 도약 */
-  80% {
-    transform:
-      translate(
-        var(--target-x, 300px),
-        var(--target-y, -150px)
-      )
-      scale(1);
-
-    animation-timing-function: ease-in-out;
-  }
-
-  /* Return: 원래 위치로 복귀 */
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
+    z-index: 10;
+    transform: rotate(2deg);
 }
 
 
+/* 책상 */
 
+#desk {
+    left: 19%;
+    top: 51%;
+    width: 36%;
 
-/* 하단 정보 영역 */
-.poster-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 30px;
-  flex-shrink: 0;
+    z-index: 20;
 }
 
-.description {
-  max-width: 450px;
+
+/* ==================================
+   05. 태영 소품 배치
+================================== */
+
+/* 서류 */
+
+#paper {
+    left: 41.5%;
+    top: 50%;
+    width: 7.3%;
+
+    z-index: 30;
 }
 
-.description p {
-  margin: 0;
-  font-size: clamp(12px, 1.1vw, 17px);
-  line-height: 1.6;
+
+/* 트로피 */
+
+#award {
+    left: 60%;
+    top: 46%;
+    width: 3.1%;
+
+    z-index: 15;
 }
 
-.event-info {
-  text-align: right;
+
+/* 전화기 */
+
+#phone {
+    left: 8%;
+    top: 64%;
+    width: 7.3%;
+
+    z-index: 30;
 }
 
-.event-info p {
-  margin: 5px 0;
-  font-size: clamp(10px, 0.9vw, 14px);
-  letter-spacing: 0.04em;
+
+/* ==================================
+   06. 태희 소품 배치
+================================== */
+
+/* 라디오 */
+
+#radio {
+    left: 23.8%;
+    top: 55%;
+    width: 7.8%;
+
+    z-index: 30;
 }
 
-/* 화면이 좁아졌을 때 */
-@media (max-width: 700px) {
-  .poster-header,
-  .poster-footer {
-    gap: 14px;
-  }
 
-  .poster-header {
-    flex-direction: column;
-  }
+/* 서랍장 */
 
-  .additional {
-    text-align: left;
-  }
+#drawer {
+    left: 5.9%;
+    top: 62.5%;
+    width: 12.5%;
 
-  .poster-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .event-info {
-    text-align: left;
-  }
-
-  .wolf-interaction {
-    scale: 0.65;
-  }
+    z-index: 21;
 }
 
-/* 화면 높이가 낮을 때 */
-@media (max-height: 600px) {
-  .poster {
-    padding: 16px 24px;
-  }
 
-  .heading h2 {
-    margin-top: 4px;
-  }
+/* 문틀 및 문 뒤 유령 */
 
-  .wolf-interaction {
-    scale: 0.6;
-  }
+#outside {
+    left: 78%;
+    top: 30%;
+    width: 19.8%;
 
-  .description p {
-    line-height: 1.3;
-  }
+    z-index: 11;
 
-  .event-info p {
-    margin: 2px 0;
-  }
+    pointer-events: none;
 }
 
-/* 움직임 감소 접근성 설정 */
-@media (prefers-reduced-motion: reduce) {
-  .wolf-motion {
+
+/* 닫힌 문 */
+
+#door {
+    left: 81.7%;
+    top: 34%;
+    width: 12%;
+
+    z-index: 12;
+
+    transition: opacity 1.2s;
+}
+
+
+/* 조사 후 닫힌 문 사라짐 */
+
+#door.done {
+    opacity: 0;
+
     animation: none;
-  }
 
-  .wolf-interaction {
-    transition: none;
-  }
+    pointer-events: none;
 }
 
-body {
-  background: #19232D;
-  color: #E5E9EC;
+
+/* ==================================
+   07. 캐릭터 증명사진 배치
+================================== */
+
+/* 정태영 */
+
+#brother {
+    left: 11%;
+    top: 13.5%;
+    width: 7.3%;
+
+    z-index: 30;
 }
 
-.poster {
-  background: #19232D;
+
+/* 정태희 */
+
+#sister {
+    left: 3.3%;
+    top: 19%;
+    width: 7.3%;
+
+    z-index: 30;
+
+    transition: filter 0.5s;
 }
 
-.wolf-motion {
-  background: #D5DCE0;
+
+/* 태희 사진 활성화 */
+
+#sister.ready {
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    animation: mintGlow 1.5s infinite;
+}
+
+
+/* 태희 사진 클릭 완료 */
+
+#sister.active {
+    animation: none;
+
+    filter: drop-shadow(0 0 6px #78ffdc);
+
+    pointer-events: none;
+}
+
+
+/* ==================================
+   08. 태영 인터랙션
+================================== */
+
+.human {
+    pointer-events: auto;
+
+    cursor: pointer;
+
+    animation: greenGlow 2s infinite;
+}
+
+
+/* 초록색 발광 애니메이션 */
+
+@keyframes greenGlow {
+
+    0%, 100% {
+
+        filter:
+            drop-shadow(0 0 3px #8bdd65)
+            drop-shadow(0 0 5px #8bdd65);
+
+    }
+
+    50% {
+
+        filter:
+            drop-shadow(0 0 8px #8bdd65)
+            drop-shadow(0 0 15px #8bdd65);
+
+    }
+
+}
+
+
+/* 마우스 호버 */
+
+.human:hover:not(.done) {
+
+    animation: none;
+
+    filter:
+        drop-shadow(0 0 8px #8bdd65)
+        drop-shadow(0 0 18px #8bdd65);
+
+}
+
+
+/* ==================================
+   09. 태희 인터랙션
+================================== */
+
+/* 처음에는 비활성화 */
+
+.ghost {
+    pointer-events: none;
+
+    filter: none;
+}
+
+
+/* 태희 사진 클릭 이후 활성화 */
+
+.taehee-mode .ghost:not(.done) {
+
+    pointer-events: auto;
+
+    cursor: pointer;
+
+    animation: mintGlow 2s infinite;
+
+}
+
+
+/* 민트색 발광 애니메이션 */
+
+@keyframes mintGlow {
+
+    0%, 100% {
+
+        filter:
+            drop-shadow(0 0 3px #78ffdc)
+            drop-shadow(0 0 5px #78ffdc);
+
+    }
+
+    50% {
+
+        filter:
+            drop-shadow(0 0 8px #78ffdc)
+            drop-shadow(0 0 15px #78ffdc);
+
+    }
+
+}
+
+
+/* 마우스 호버 */
+
+.taehee-mode .ghost:hover:not(.done) {
+
+    animation: none;
+
+    filter:
+        drop-shadow(0 0 8px #78ffdc)
+        drop-shadow(0 0 18px #78ffdc);
+
+}
+
+
+/* 조사 완료된 소품 */
+
+.item.done {
+
+    animation: none;
+
+    filter: none;
+
+    pointer-events: none;
+
+}
+
+
+/* ==================================
+   10. 글자 이미지 공통 설정
+================================== */
+
+.poster-text {
+
+    position: absolute;
+
+    display: block;
+
+    height: auto;
+
+    /* 초기 불투명도 */
+
+    opacity: 0.07;
+
+    /* 글자 등장 시간 */
+
+    transition: opacity 1.8s ease-in-out;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    /* 배경보다 앞, 가구보다 뒤 */
+
+    z-index: 5;
+
+}
+
+
+/* 조사 완료 후 글자 등장 */
+
+.poster-text.reveal {
+
+    opacity: 1;
+
+}
+
+
+/* ==================================
+   11. 벽면 게임 정보 배치
+================================== */
+
+/* 메인 타이틀 */
+
+#text-title {
+
+    left: 19%;
+    top: -5%;
+    width: 28%;
+
+}
+
+
+/* 게임 장르 */
+
+#text-genre {
+
+    left: 21.5%;
+    top: 22%;
+    width: 15%;
+
+}
+
+
+/* 게임 소개 문구 */
+
+#text-description {
+
+    left: 21.5%;
+    top: 26%;
+    width: 18%;
+
+}
+
+
+/* ==================================
+   12. 오른쪽 벽 전시 정보 배치
+================================== */
+
+/* 영문 전시 타이틀 */
+
+#text-exhibition-eng {
+    left: 53%;
+    top: 1%;
+    width: 17%;
+
+    transform: rotate(0deg);
+}
+
+
+/* 한글 전시 타이틀 */
+
+#text-exhibition-korea {
+    left: 53%;
+    top: 5%;
+    width: 25%;
+
+    transform: rotate(-0.5deg);
+}
+
+
+/* 전시 장소 및 날짜 */
+
+#text-place-date {
+    left: 53%;
+    top: 14%;
+    width: 21%;
+
+    transform: rotate(-0.5deg);
+}
+
+
+#steam-link {
+
+    position: absolute;
+
+    display: block;
+
+    /* 게임 정보 하단에 배치 */
+
+    left: 20%;
+    top: 36%;
+    width: 13%;
+
+    /* 왼쪽 벽면에 맞춰 기울기 조절 */
+
+    transform: rotate(0deg) skewY(0deg);
+
+    z-index: 40;
+
+    /* 최초에는 보이지 않음 */
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.8s ease-in-out,
+        filter 0.4s ease-in-out;
+
+}
+
+
+/* Steam 버튼 이미지 */
+
+#steam-link img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+}
+
+
+/* 모든 조사 완료 후 등장 */
+
+#steam-link.reveal {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    cursor: pointer;
+
+}
+
+
+/* Steam 버튼 호버 */
+
+#steam-link.reveal:hover {
+
+    filter:
+        drop-shadow(0 0 5px #78ffdc)
+        drop-shadow(0 0 12px #78ffdc);
+
+}
+
+
+/* ==================================
+   14. 조사 안내 문구
+================================== */
+
+#title-area {
+
+    position: absolute;
+
+    left: 2%;
+
+    bottom: 2%;
+
+    color: #e4dfcf;
+
+    z-index: 40;
+
+    pointer-events: none;
+
+    transition: opacity 1s;
+
+}
+
+
+#guide {
+
+    margin: 8px 0;
+
+    font-size: 1vw;
+
+}
+
+
+#progress {
+
+    margin: 5px 0;
+
+    font-size: 0.9vw;
+
+}
+
+
+/* 조사 완료 후 안내 문구 숨기기 */
+
+#title-area.finished {
+
+    opacity: 0;
+
+}
+
+
+/* ==================================
+   조사 기록 팝업
+================================== */
+
+#popup {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    display: none;
+
+    z-index: 100;
+
+    cursor: pointer;
+
+}
+
+
+/* 조사 기록 이미지 배치 */
+
+.popup-content {
+
+    position: absolute;
+
+    left: 50%;
+    top: 48%;
+
+    transform: translate(-50%, -50%);
+
+    width: 35%;
+
+    pointer-events: none;
+
+}
+
+
+/* 조사 기록 이미지 */
+
+#popup-image {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.3));
+
+}
+
+
+/* 팝업 닫기 안내 문구 */
+
+#popup-guide {
+
+    position: absolute;
+
+    left: 50%;
+    top: 85%;
+
+    transform: translateX(-50%);
+
+    color: white;
+
+    font-size: 16px;
+
+    letter-spacing: 2px;
+
+    opacity: 0.7;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
 }
